@@ -1,0 +1,219 @@
+# Sand Hub — Dashboard
+
+Save this as `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sand Hub | Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09090e;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #ed3656;
+}
+
+.status {
+  color: #65df9b;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #898993;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #15141c;
+  border: 1px solid #29232e;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.card small {
+  color: #99929f;
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #0c0b11;
+  border: 1px solid #39303c;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #9f1939, #ef3656);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.keys {
+  color: #a9a1ad;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  color: #625d69;
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+@media(max-width:400px) {
+  body { padding: 14px; }
+  h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">SAND <span>HUB</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<h1>Dashboard</h1>
+<p class="subtitle">
+  Welcome to the Sand Hub administration panel.
+</p>
+
+<div class="stats">
+  <div class="card">
+    <small>Total Keys</small>
+    <div class="number" id="total">0</div>
+  </div>
+
+  <div class="card">
+    <small>Active Keys</small>
+    <div class="number" id="active">0</div>
+  </div>
+</div>
+
+<div class="card section">
+  <h2>Key Generator</h2>
+  <input id="key" placeholder="Generated key" readonly>
+  <button onclick="generateKey()">Generate Key</button>
+</div>
+
+<div class="card section">
+  <h2>Key Management</h2>
+  <div class="keys" id="keyList">
+    No keys generated yet.
+  </div>
+</div>
+
+<footer>
+  SAND HUB · SLICER GAME<br>
+  Key Management System v1.0
+</footer>
+
+</div>
+
+<script>
+let keys = [];
+
+function generateKey() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  function randomPart() {
+    let result = "";
+    for(let i = 0; i < 4; i++) {
+      result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+  }
+
+  const key = "SAND-" + randomPart() + "-" + randomPart();
+
+  keys.push(key);
+
+  document.getElementById("key").value = key;
+  document.getElementById("total").textContent = keys.length;
+  document.getElementById("active").textContent = keys.length;
+
+  document.getElementById("keyList").innerHTML =
+    keys.map(k => "<div>" + k + " — Active</div>").join("");
+}
+</script>
+
+</body>
+</html>
+```
